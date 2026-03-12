@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashew-nuts-crunch | Premium Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --gold: #d4af37; --dark: #1a1510; --cream: #fdfaf5; }
+        body { font-family: 'Garamond', serif; margin: 0; background: var(--cream); overflow-x: hidden; }
+
+        /* 1. ANIMATED SPLASH SCREEN */
+        #splash {
+            position: fixed; width: 100%; height: 100vh; background: var(--dark);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999; transition: 1s ease-in-out;
+        }
+        .logo-container { animation: zoomIn 1.5s ease-out forwards; position: relative; }
+        .logo-container img { width: 300px; max-width: 80%; filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4)); }
+        
+        @keyframes zoomIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* 2. MAIN WEBSITE UI */
+        #main-site { display: none; opacity: 0; transition: 1.5s ease-in; }
+        nav { background: var(--dark); color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--gold); }
+        
+        /* Hili ndilo jina la kubonyeza mara 12 */
+        #admin-trigger { font-size: 22px; font-weight: bold; color: var(--gold); cursor: pointer; user-select: none; }
+
+        .tabs { display: flex; justify-content: center; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .tab-btn { padding: 20px 40px; cursor: pointer; border: none; background: none; font-weight: bold; font-size: 16px; color: #555; }
+        .tab-btn.active { border-bottom: 4px solid var(--gold); color: var(--gold); }
+
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        
+        .card { background: white; border-radius: 15px; overflow: hidden; border: 1px solid #eee; transition: 0.4s; text-align: center; }
+        .card:hover { transform: translateY(-10px); border-color: var(--gold); }
+        .card img { width: 100%; height: 250px; object-fit: cover; }
+        .card-body { padding: 25px; }
+        .price { color: var(--gold); font-size: 24px; font-weight: bold; margin-bottom: 15px; }
+
+        .wa-btn { background: #25D366; color: white; text-decoration: none; padding: 12px; border-radius: 8px; display: block; font-weight: bold; }
+
+        /* 3. HIDDEN ADMIN PANEL MODAL */
+        #admin-panel { 
+            display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+            width: 90%; max-width: 500px; background: white; z-index: 10000; padding: 30px; 
+            border-radius: 15px; box-shadow: 0 0 100px rgba(0,0,0,0.8); border: 2px solid var(--gold);
+            max-height: 80vh; overflow-y: auto;
+        }
+        .admin-input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        .save-btn { background: var(--gold); color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<!-- Animated Splash Screen -->
+<div id="splash">
+    <div class="logo-container">
+        <img src="https://i.postimg.cc/T3m8M8S5/Cashew-Logo.jpg" alt="Logo">
+    </div>
+</div>
+
+<!-- Main Website -->
+<div id="main-site">
+    <nav>
+        <div id="admin-trigger" onclick="handleAdminClicks()">CASHEW-NUTS-CRUNCH</div>
+        <button onclick="toggleLang()" style="background:var(--gold); border:none; color:white; padding:5px 15px; border-radius:20px; cursor:pointer;">En / Sw</button>
+    </nav>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showSection('retail')" id="tab-retail">REJAREJA</button>
+        <button class="tab-btn" onclick="showSection('wholesale')" id="tab-wholesale">JUMLA</button>
+    </div>
+
+    <div class="container">
+        <!-- RETAIL SECTION -->
+        <div id="retail-section" class="grid">
+            <div class="card">
+                <img id="img-ret-1" src="https://images.unsplash.com/photo-1600189020840-e9918c25269d?w=500">
+                <div class="card-body">
+                    <h3 class="p-name" data-sw="Korosho za Chumvi" data-en="Salted Cashews">Korosho za Chumvi</h3>
+                    <div class="price" id="price-ret-1">26,000 TZS</div>
+                    <a href="https://wa.me/255685048565?text=Nahitaji Korosho za Chumvi" class="wa-btn">Agiza WhatsApp</a>
+                </div>
+            </div>
+            <div class="card">
+                <img id="img-ret-2" src="https://images.unsplash.com/photo-1509911595703-f442eebe0ce0?w=500">
+                <div class="card-body">
+                    <h3 class="p-name" data-sw="Korosho za Masala" data-en="Masala Cashews">Korosho za Masala</h3>
+                    <div class="price" id="price-ret-2">28,000 TZS</div>
+                    <a href="https://wa.me/255685048565?text=Nahitaji Korosho za Masala" class="wa-btn">Agiza WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- WHOLESALE SECTION -->
+        <div id="wholesale-section" class="grid" style="display:none;">
+            <div class="card">
+                <img id="img-wh-1" src="https://images.unsplash.com/photo-1536511132770-e51c6e69363a?w=500">
+                <div class="card-body">
+                    <h3 class="p-name" data-sw="Korosho Ghafi (Jumla)" data-en="Raw Cashews (Wholesale)">Korosho Ghafi (Jumla)</h3>
+                    <p>Wasiliana nasi kwa bei ya tani au gunia</p>
+                    <a href="https://wa.me/255685048565?text=Nahitaji bei ya jumla ya korosho ghafi" class="wa-btn" style="background:var(--dark); color:var(--gold);">Njo WhatsApp kwa Bei</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="background:var(--dark); color:#777; text-align:center; padding:40px;">
+        <p>Kisutu Sokoni, Dar es Salaam | 0685048565</p>
+        <p>&copy; 2024 Cashew-nuts-crunch</p>
+    </footer>
+</div>
+
+<!-- Hidden Admin Panel -->
+<div id="admin-panel">
+    <h2 style="color:var(--gold); text-align:center;">Admin Settings</h2>
+    <p style="font-size:12px; color:#666;">Badilisha bei na link za picha hapa chini:</p>
+    <hr>
+    
+    <h4>Bidhaa 1 (Chumvi)</h4>
+    <input type="text" id="edit-price-1" class="admin-input" placeholder="Bei mpya (mf: 25,000 TZS)">
+    <input type="text" id="edit-img-1" class="admin-input" placeholder="Link ya Picha mpya">
+
+    <h4>Bidhaa 2 (Masala)</h4>
+    <input type="text" id="edit-price-2" class="admin-input" placeholder="Bei mpya">
+    <input type="text" id="edit-img-2" class="admin-input" placeholder="Link ya Picha mpya">
+
+    <button class="save-btn" onclick="saveAdminChanges()">HIFADHI MABADILIKO</button>
+    <button onclick="closeAdmin()" style="background:none; border:none; color:red; width:100%; margin-top:10px; cursor:pointer;">Funga</button>
+</div>
+
+<script>
+    // 1. Splash Screen
+    window.onload = () => {
+        setTimeout(() => {
+            document.getElementById('splash').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('splash').style.display = 'none';
+                document.getElementById('main-site').style.display = 'block';
+                setTimeout(() => { document.getElementById('main-site').style.opacity = '1'; }, 100);
+            }, 1000);
+        }, 3000);
+    };
+
+    // 2. Secret Admin Trigger (12 Clicks)
+    let clicks = 0;
+    function handleAdminClicks() {
+        clicks++;
+        if (clicks === 12) {
+            let p = prompt("Ingiza Nenosiri la Siri:");
+            if (p === "kisutu2024") {
+                document.getElementById('admin-panel').style.display = 'block';
+            } else {
+                alert("Nenosiri si sahihi!");
+            }
+            clicks = 0;
+        }
+        // Reset clicks after 5 seconds of no activity
+        setTimeout(() => { clicks = 0; }, 5000);
+    }
+
+    function closeAdmin() { document.getElementById('admin-panel').style.display = 'none'; }
+
+    function saveAdminChanges() {
+        // Change Prices
+        const p1 = document.getElementById('edit-price-1').value;
+        const p2 = document.getElementById('edit-price-2').value;
+        if(p1) document.getElementById('price-ret-1').innerText = p1;
+        if(p2) document.getElementById('price-ret-2').innerText = p2;
+
+        // Change Images
+        const i1 = document.getElementById('edit-img-1').value;
+        const i2 = document.getElementById('edit-img-2').value;
+        if(i1) document.getElementById('img-ret-1').src = i1;
+        if(i2) document.getElementById('img-ret-2').src = i2;
+
+        alert("Mabadiliko yamehifadhiwa!");
+        closeAdmin();
+    }
+
+    // 3. Navigation & Language
+    function showSection(type) {
+        document.getElementById('retail-section').style.display = type === 'retail' ? 'grid' : 'none';
+        document.getElementById('wholesale-section').style.display = type === 'wholesale' ? 'grid' : 'none';
+        document.getElementById('tab-retail').classList.toggle('active', type === 'retail');
+        document.getElementById('tab-wholesale').classList.toggle('active', type === 'wholesale');
+    }
+
+    let lang = 'sw';
+    function toggleLang() {
+        const isSw = lang === 'sw';
+        document.getElementById('tab-retail').innerText = isSw ? "RETAIL SHOP" : "REJAREJA";
+        document.getElementById('tab-wholesale').innerText = isSw ? "WHOLESALE" : "JUMLA";
+        document.querySelectorAll('.p-name').forEach(el => el.innerText = el.getAttribute(isSw ? 'data-en' : 'data-sw'));
+        lang = isSw ? 'en' : 'sw';
+    }
+</script>
+
+</body>
+</html>
